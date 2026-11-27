@@ -7,29 +7,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import java.util.Scanner;
-
-/**
- * HotelRoomBookingSystem.java
- *
- * A complete, self-contained Java program for Grand Stay Hotel Room Booking System.
- * Features:
- * 1. Display Available Rooms (27 rooms priced between ₹1,000 and ₹3,900/night)
- * 2. Book a Room (with date validation, guest details, and live inventory decrement)
- * 3. View Booked Rooms
- * 4. Calculate Room Charges (Base Room Charges + 12% GST)
- * 5. Cancel Reservation & View History of Cancelled Reservations
- */
 public class HotelRoomBookingSystem {
 
-    // Data structures to store rooms, active bookings, and cancelled history
     private static final List<Room> rooms = new ArrayList<>();
     private static final List<Reservation> activeBookings = new ArrayList<>();
     private static final List<CancelledReservation> cancelledHistory = new ArrayList<>();
     private static final Scanner scanner = new Scanner(System.in);
 
-    /**
-     * Represents a Room Category in Grand Stay Hotel
-     */
     static class Room {
         int roomNumber;
         String id;
@@ -51,10 +35,6 @@ public class HotelRoomBookingSystem {
             this.availableUnits = totalUnits;
         }
     }
-
-    /**
-     * Represents an Active Room Reservation
-     */
     static class Reservation {
         String bookingId;
         Room room;
@@ -84,10 +64,6 @@ public class HotelRoomBookingSystem {
             this.totalCharge = totalCharge;
         }
     }
-
-    /**
-     * Represents a Cancelled Reservation Record
-     */
     static class CancelledReservation {
         Reservation reservation;
         String cancelledTimestamp;
@@ -138,10 +114,6 @@ public class HotelRoomBookingSystem {
         }
         scanner.close();
     }
-
-    /**
-     * Displays the primary navigation menu
-     */
     private static void printMainMenu() {
         int totalAvail = rooms.stream().mapToInt(r -> r.availableUnits).sum();
         int totalUnits = rooms.stream().mapToInt(r -> r.totalUnits).sum();
@@ -158,10 +130,6 @@ public class HotelRoomBookingSystem {
         System.out.println(" 6. Exit");
         System.out.println("---------------------------------------------------------------------");
     }
-
-    /**
-     * Feature 1: Display all 27 available rooms with prices and live unit counts
-     */
     private static void displayAvailableRooms() {
         int totalAvail = rooms.stream().mapToInt(r -> r.availableUnits).sum();
         int totalUnits = rooms.stream().mapToInt(r -> r.totalUnits).sum();
@@ -184,10 +152,6 @@ public class HotelRoomBookingSystem {
         }
         System.out.println("=======================================================================================");
     }
-
-    /**
-     * Feature 2: Book a room with date selection, charge breakdown, and inventory update
-     */
     private static void bookRoom() {
         displayAvailableRooms();
         System.out.print("\nEnter Room No. to book (1-" + rooms.size() + ") or 0 to cancel: ");
@@ -266,10 +230,6 @@ public class HotelRoomBookingSystem {
 
         System.out.println("\n[SUCCESS] Room Booked! Reservation ID: " + bookingId);
     }
-
-    /**
-     * Feature 3: View all currently booked rooms
-     */
     private static void displayBookedRooms() {
         System.out.println("\n=======================================================================================");
         System.out.printf(" BOOKED ROOMS (%d Active Reservations)%n", activeBookings.size());
@@ -294,10 +254,6 @@ public class HotelRoomBookingSystem {
         System.out.printf(" Total Booked Charges: ₹%d%n", totalRevenue);
         System.out.println("=======================================================================================");
     }
-
-    /**
-     * Feature 4: Standalone Room Charges Calculator
-     */
     private static void calculateRoomChargesMenu() {
         displayAvailableRooms();
         System.out.print("\nEnter Room No. to calculate charges (1-" + rooms.size() + "): ");
@@ -430,10 +386,6 @@ public class HotelRoomBookingSystem {
             return null;
         }
     }
-
-    /**
-     * Initializes all 27 rooms priced between ₹1,000 and ₹3,900 per night
-     */
     private static void initializeRooms() {
         rooms.clear();
         rooms.add(new Room(1, "std-courtyard", "Standard Cozy Courtyard Room", "Standard", 1200, 2, 4));
